@@ -14,11 +14,6 @@ jobs:
       - name: Download source
         uses: actions/checkout@v4
 
-      - name: Check project root
-        run: |
-          ls -la
-          test -f settings.gradle -a -f build.gradle
-
       - name: Install Java 21
         uses: actions/setup-java@v4
         with:
@@ -29,13 +24,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Compile JAR
-        run: |
-          if [ -x ./gradlew ]; then
-            ./gradlew build
-          else
-            chmod +x ./gradlew 2>/dev/null || true
-            gradle build
-          fi
+        run: chmod +x ./gradlew && ./gradlew build
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
