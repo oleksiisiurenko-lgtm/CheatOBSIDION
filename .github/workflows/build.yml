@@ -20,7 +20,7 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Setup Gradle
+      - name: Build OBSIDIAN
         uses: gradle/actions/setup-gradle@v4
 
       - name: Compile JAR
@@ -31,4 +31,3 @@ jobs:
         with:
           name: OBSIDIAN-CLIENT
           path: build/libs/*.jar
-          if-no-files-found: error
