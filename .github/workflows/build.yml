@@ -14,20 +14,32 @@ jobs:
       - name: Download source
         uses: actions/checkout@v4
 
+      - name: Check project root
+        run: |
+          ls -la
+          test -f settings.gradle -a -f build.gradle
+
       - name: Install Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
 
-      - name: Build OBSIDIAN
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
       - name: Compile JAR
-        run: gradle build
+        run: |
+          if [ -x ./gradlew ]; then
+            ./gradlew build
+          else
+            chmod +x ./gradlew 2>/dev/null || true
+            gradle build
+          fi
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
+        if-no-files-found: error
         with:
           name: OBSIDIAN-CLIENT
           path: build/libs/*.jar
